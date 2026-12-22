@@ -103,22 +103,23 @@ The prototype includes:
 
 ![BreastCare Application](Application%20BreastCare.png)
 
-### 🔬 Prediction Interface
-
-![Prediction Page](Final.png)
-
 ### ✅ Benign Prediction Result
 
 ![Benign Result](Result%20Benign.png)
-
-### ⚠️ Malignant Prediction Result
-
-![Malignant Result](Result%20Malignant..png)
 
 ### 🧪 Malignant Sample
 
 ![Malignant Sample](Sample%20Malignant..png)
 
+### ⚠️ Malignant Prediction Result
+
+![Malignant Result](Result%20Malignant..png)
+
+### 🔬 Prediction Interface
+
+![Prediction Page](Final.png)
+
+ 
 ---
 
 ## 👥 Team Members & Contributions
