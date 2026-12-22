@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="BreastCare educational breast sample classification interface">
+  <title>BreastCare | OncoSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="BreastCare home">
+      <span class="brand-ribbon" aria-hidden="true"><svg class="ribbon-logo" viewBox="0 0 40 48" role="img" aria-label="Breast cancer awareness ribbon"><path d="M11 5 C5 9 5 19 11 26 L20 36 L29 26 C35 19 35 9 29 5 C25 2 21 5 20 11 C19 5 15 2 11 5Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 32 L9 45 M23 32 L31 45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+      <span class="brand-word">Breast<span>Care</span><small>by OncoSense</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-i18n="nav.home">الرئيسية</a>
+      <a href="#prediction" data-i18n="nav.prediction">التنبؤ</a>
+      <a href="#result" data-i18n="nav.result">النتيجة</a>
+      <a href="#about" data-i18n="nav.about">عن المشروع</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="lang-btn" id="langBtn"><span class="globe">◎</span><span id="langBtnText"></span></button>
+      <a class="header-cta" href="#prediction" data-i18n="nav.start">ابدئي الآن <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-wrap" id="home">
+    <div class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow"></span></span>
+        <h1><span data-i18n="hero.h1a"></span><em data-i18n="hero.h1b"></em></h1>
+        <p data-i18n="hero.p"></p>
+        <ul class="hero-note">
+          <li data-i18n="hero.note1"></li>
+          <li data-i18n="hero.note2"></li>
+        </ul>
+        <a class="hero-cta" href="#prediction"><span data-i18n="nav.start"></span><b>↗</b></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-glow"></div>
+        <img class="hero-woman" src="assets/breastcare-woman.png" alt="Illustration of a woman wearing a pink hijab with a breast cancer awareness ribbon">
+        <div class="float-card card-top"><b>✦</b><span>Early Detection</span></div>
+        <div class="float-card card-bottom"><b>✓</b><span>Smart Analysis</span></div>
+        <div class="visual-caption">CARE · AWARENESS · HOPE</div>
+      </div>
+      <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">♡</div>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
+
+  <div class="container">
+    <section class="trust-strip" aria-label="Highlights">
+      <div class="trust-item"><span class="trust-icon">♡</span><div><b data-i18n="trust.one"></b><small data-i18n="trust.oneSub"></small></div></div>
+      <div class="trust-item"><span class="trust-icon">✧</span><div><b data-i18n="trust.two"></b><small data-i18n="trust.twoSub"></small></div></div>
+      <div class="trust-item"><span class="trust-icon">⌁</span><div><b data-i18n="trust.three"></b><small data-i18n="trust.threeSub"></small></div></div>
+    </section>
+
+    <section class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <div><strong data-i18n="notice.title"></strong><p data-i18n="notice.text"></p></div>
+    </section>
+
+    <section class="content-grid" id="prediction">
+      <div class="form-card">
+        <div class="section-top">
+          <div><span class="eyebrow" data-i18n="form.eyebrow"></span><h2 data-i18n="form.title"></h2><p data-i18n="form.subtitle"></p></div>
+          <span class="feature-count"><span class="count-dot"></span><span data-i18n="form.count"></span></span>
+        </div>
+        <div class="progress-area">
+          <div class="progress-copy"><span id="progressText"></span><span id="progressPercent">0%</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+        <form id="predictionForm" novalidate>
+          <div id="measurementGroups"></div>
+          <div class="form-actions">
+            <button type="button" class="reset-btn" id="resetBtn" data-i18n="form.reset"></button>
+            <button type="submit" class="submit-btn" id="submitBtn"></button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="side" id="result">
+        <section class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-head"><span class="result-label" data-i18n="result.label"></span><span class="result-live"><i></i> LIVE</span></div>
+          <div class="result-symbol" id="resultSymbol">✳</div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <div class="result-divider"></div>
+          <div class="result-meta"><span data-i18n="result.status"></span><b id="requestStatus"></b></div>
+          <p class="medical-note" data-i18n="result.note"></p>
+        </section>
+        <section class="steps-card">
+          <div class="steps-heading"><span class="steps-mark">✧</span><h3 data-i18n="steps.title"></h3></div>
+          <div class="step"><b>01</b><p data-i18n="steps.s1"></p></div>
+          <div class="step"><b>02</b><p data-i18n="steps.s2"></p></div>
+          <div class="step"><b>03</b><p data-i18n="steps.s3"></p></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-art" aria-hidden="true"><div class="about-circle">♡</div><span class="about-star">✦</span></div>
+      <div class="about-copy">
+        <span class="eyebrow" data-i18n="about.eyebrow"></span>
+        <h2 data-i18n="about.title"></h2>
+        <p data-i18n="about.text"></p>
+        <div class="about-points"><span>✓ <span data-i18n="about.point1"></span></span><span>✓ <span data-i18n="about.point2"></span></span><span>✓ <span data-i18n="about.point3"></span></span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-ribbon" aria-hidden="true"><svg class="ribbon-logo" viewBox="0 0 40 48" role="img" aria-label="Breast cancer awareness ribbon"><path d="M11 5 C5 9 5 19 11 26 L20 36 L29 26 C35 19 35 9 29 5 C25 2 21 5 20 11 C19 5 15 2 11 5Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 32 L9 45 M23 32 L31 45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="brand-word">Breast<span>Care</span><small>by OncoSense</small></span></a><span data-i18n="footer.left"></span><span data-i18n="footer.right"></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+<script>
+  const menuToggle=document.getElementById('menuToggle');
+  const nav=document.querySelector('.main-nav');
+  menuToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('nav-open');menuToggle.setAttribute('aria-expanded',String(open));});
+  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');menuToggle?.setAttribute('aria-expanded','false');}));
+</script>
+</body>
+</html>
